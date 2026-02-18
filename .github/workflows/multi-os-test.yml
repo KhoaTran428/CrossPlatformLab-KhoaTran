@@ -2,11 +2,6 @@
 ---
 name: Multi-OS Testing - KhoaTran
 
-on:
-  push:
-    branches:
-      - master
-
 jobs:
   test-ubuntu:
     name: Job 1: test-ubuntu
