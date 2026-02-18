@@ -1,0 +1,53 @@
+## YAML Template.
+---
+name: Multi-OS Testing - KhoaTran
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  test-ubuntu:
+    name: Job 1: test-ubuntu
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Start Ubuntu Test
+        run: echo "Testing on Ubuntu..."
+
+      - name: Display OS Information
+        run: uname -a
+
+      - name: Create Test File
+        run: echo "Ubuntu test by [Your Name]" > test-ubuntu.txt
+
+      - name: Display File Contents
+        run: cat test-ubuntu.txt
+
+      - name: Finish Ubuntu Test
+        run: echo "Ubuntu tests completed"
+
+  test-windows:
+    name: Job 2: test-windows
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Start Windows Test
+        run: Write-Host "Testing on Windows..."
+
+      - name: Display OS Information
+        run: systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
+
+      - name: Create Test File
+        run: Set-Content -Path test-windows.txt -Value "Windows test by [Your Name]"
+
+      - name: Display File Contents
+        run: Get-Content test-windows.txt
+
+      - name: Finish Windows Test
+        run: Write-Host "Windows tests completed"
